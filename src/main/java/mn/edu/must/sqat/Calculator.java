@@ -3,8 +3,7 @@ package mn.edu.must.sqat;
 /**
  * Лаб 15 — Энгийн тооны машин.
  *
- * <p>Эхлэлийн код: add, subtract бэлэн байгаа.
- * PR #1-ээр multiply, divide-ыг тесттэй нь хамт нэмнэ.</p>
+ * <p>add, subtract, multiply, divide үйлдлүүдтэй.</p>
  */
 public final class Calculator {
 
@@ -18,8 +17,28 @@ public final class Calculator {
         return a - b;
     }
 
-    // TODO (PR #1): multiply(int a, int b) нэмэх
+    /**
+     * Хоёр тооны үржвэр.
+     *
+     * @throws ArithmeticException үр дүн int-ийн мужаас хэтэрвэл (дуугүй overflow-оос сэргийлнэ)
+     */
+    public int multiply(int a, int b) {
+        return Math.multiplyExact(a, b);
+    }
 
-    // TODO (PR #1): divide(int a, int b) нэмэх
-    //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх
+    /**
+     * Бүхэл тооны хуваалт. Java-д бүхэл хуваалт тэг рүү таслагддаг: divide(-7, 2) == -3 (-4 биш).
+     *
+     * @throws IllegalArgumentException b == 0 үед
+     * @throws ArithmeticException divide(Integer.MIN_VALUE, -1) үед (үр дүн int-д багтахгүй)
+     */
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        if (a == Integer.MIN_VALUE && b == -1) {
+            throw new ArithmeticException("int overflow");
+        }
+        return a / b;
+    }
 }
