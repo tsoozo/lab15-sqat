@@ -83,4 +83,22 @@ class CalculatorTest {
                 () -> calc.divide(10, 0));
         assertEquals("0-д хуваах боломжгүй", ex.getMessage());
     }
+
+    @Test
+    @DisplayName("multiply: int-ийн мужаас хэтэрвэл ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 overflow үед ArithmeticException")
+    void divideMinValueByMinusOneThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / 1 хэвээр үлдэнэ")
+    void divideMinValueByOne() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
+    }
 }
