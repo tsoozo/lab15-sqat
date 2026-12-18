@@ -101,4 +101,22 @@ class CalculatorTest {
     void divideMinValueByOne() {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
     }
+
+    @Test
+    @DisplayName("percentOf: 50 нь 200-ийн 25%")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(50, 200), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: бутархай хувь")
+    void percentOfFraction() {
+        assertEquals(33.333333333, calc.percentOf(1, 3), 1e-6);
+    }
+
+    @Test
+    @DisplayName("percentOf: b == 0 үед 0 буцаана")
+    void percentOfZeroBaseReturnsZero() {
+        assertEquals(0.0, calc.percentOf(5, 0), 1e-9);
+    }
 }
