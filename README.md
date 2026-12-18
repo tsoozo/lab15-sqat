@@ -2,7 +2,7 @@
 
 F.CSA313 Программ хангамжийн чанарын баталгаа ба тест (2026 намар)
 
-**Оюутан:** Б.Хишигцогзол, B222270834 · GitHub: [tsoozo](https://github.com/tsoozo)
+**Оюутан:** Б.Хишигцогзол, B222270834 · GitHub: [tsoozo](https://github.com/tsoozo)  
 **Хувилбар:** ганцаарчилсан (хамтрагчгүй, Required approvals = 0)
 
 **Орчин** (`results/versions.txt`):
@@ -11,7 +11,7 @@ F.CSA313 Программ хангамжийн чанарын баталгаа �
 openjdk version "17.0.21.1" 2026-11-17
 OpenJDK Runtime Environment (build 17.0.21.1+2-1-26.04.1-Ubuntu)
 OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)
-[1mApache Maven 3.9.12[m
+Apache Maven 3.9.12
 Maven home: /usr/share/maven
 Java version: 17.0.21.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-17-openjdk-amd64
 Default locale: en, platform encoding: UTF-8
